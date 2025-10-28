@@ -1,0 +1,75 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+    <view class="item-box">
+        <view class="item-label">房屋名称</view>
+        <input  class="item-input" type="text"  disabled="{{ro.fangwumingcheng==true}}"  placeholder="房屋名称" model:value="{{fangwumingcheng}}" />
+    </view>
+<view class="item-box"    bindtap="uploadfangwutupian">
+    <view   class="item-label">房屋图片</view>
+    <image  src="{{fangwutupianPath}}" mode="aspectFill"  class="item-img"></image>
+</view>
+<view class="item-box">
+    <view class="item-label" >房屋类型</view>
+    <picker   class="down-item-picker"     bindchange="fangwuleixingChange" value="{{fangwuleixingIndex}}"  range="{{fangwuleixingList}}">
+                <view class="down-item-picker-text">
+                    {{fangwuleixingIndex||fangwuleixingIndex==0?fangwuleixingList[fangwuleixingIndex]:"请选择房屋类型"}}
+                </view>
+    </picker>
+</view>
+    <view class="item-box">
+        <view class="item-label">房屋面积</view>
+        <input  class="item-input" type="text"  disabled="{{ro.fangwumianji==true}}"  placeholder="房屋面积" model:value="{{fangwumianji}}" />
+    </view>
+    <view class="item-box">
+        <view class="item-label">房屋地址</view>
+        <input  class="item-input" type="text"  disabled="{{ro.fangwudizhi==true}}"  placeholder="房屋地址" model:value="{{fangwudizhi}}" />
+    </view>
+    <view class="item-box">
+        <view class="item-label">销售价格</view>
+        <input  class="item-input" type="text"  disabled="{{ro.xiaoshoujiage==true}}"  placeholder="销售价格" model:value="{{xiaoshoujiage}}" />
+    </view>
+    <com-edit></com-edit>
+    <view class="item-box">
+        <view class="item-label">经纪人账号</view>
+        <input  class="item-input" type="text"  disabled="{{ro.jingjirenzhanghao==true}}"  placeholder="经纪人账号" model:value="{{jingjirenzhanghao}}" />
+    </view>
+    <view class="item-box">
+        <view class="item-label">经纪人姓名</view>
+        <input  class="item-input" type="text"  disabled="{{ro.jingjirenxingming==true}}"  placeholder="经纪人姓名" model:value="{{jingjirenxingming}}" />
+    </view>
+    <view class="item-box">
+        <view class="item-label">门店</view>
+        <input  class="item-input" type="text"  disabled="{{ro.mendian==true}}"  placeholder="门店" model:value="{{mendian}}" />
+    </view>
+    <view class="item-box">
+        <view class="item-label">收藏数量</view>
+        <input  class="item-input" type="text"  disabled="{{ro.storeupnum==true}}"  placeholder="收藏数量" model:value="{{storeupnum}}" />
+    </view>
+    <view class="item-box">
+        <view class="item-label">定金</view>
+        <input  class="item-input" type="text"  disabled="{{ro.dingjin==true}}"  placeholder="定金" model:value="{{dingjin}}" />
+    </view>
+<view class="item-box">
+    <view class="item-label" >状态</view>
+    <picker   class="down-item-picker"     bindchange="zhuangtaiChange" value="{{zhuangtaiIndex}}"  range="{{zhuangtaiList}}">
+                <view class="down-item-picker-text">
+                    {{zhuangtaiIndex||zhuangtaiIndex==0?zhuangtaiList[zhuangtaiIndex]:"请选择状态"}}
+                </view>
+    </picker>
+</view>
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>

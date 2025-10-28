@@ -1,0 +1,9 @@
+{
+
+  "usingComponents": {
+  },
+
+  "navigationBarTitleText": "首页",
+  "navigationBarBackgroundColor":"#C6EBF1",
+  "navigationBarTextStyle": "black"
+}

@@ -1,0 +1,38 @@
+
+<view class="user-container">
+    <view class="content">
+        <view wx:if="{{userInfo.id}}" class="user-info-box">
+            <view class="left" bind:tap="toDetail">
+
+        <image class="left-img"  src="{{baseURL+userInfo.touxiang}}"></image>
+
+    <view class="left-desc-box">
+        <view class="username" >{{userInfo.yonghuming}}<text>{{userInfo.vip == '是' ? '(VIP)' : ''}}</text></view>
+        <view class="username" >{{userInfo.jingjirenzhanghao}}<text>{{userInfo.vip == '是' ? '(VIP)' : ''}}</text></view>
+    </view>
+    </view>
+            <view class="right">
+            <text class="iconfont icon-shezhi1 icons" bind:tap="toDetail"></text>
+            </view>
+
+
+        </view>
+        <view wx:else=""  class="no-login"bind:tap="tologin" >
+            <view  class="noLogin" >登录/注册</view>
+        </view>
+
+
+<view class="list-box">
+
+    <block wx:for="{{backMenuList}}" wx:key="index">
+        <!-- class="list-item" -->
+
+
+        <tree-menu listData="{{item}}" step="1">
+            <text class="iconfont list-img {{item.fontClass}}"></text>
+        </tree-menu>
+    </block>
+</view>
+
+    </view>
+</view>

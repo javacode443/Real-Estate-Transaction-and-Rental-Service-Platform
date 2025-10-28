@@ -1,0 +1,107 @@
+<view class="detail-container">
+<view class="content"   bind:tap="authTap">
+
+
+
+
+
+
+
+
+
+
+
+<view class="detail-box">
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">房屋名称：</view>
+<view class="detail-item-text">{{detailList.fangwumingcheng}}</view>
+</view>
+<view class="detail-item-box" >
+<view class="detail-item-label">房屋类型：</view>
+<view class="detail-item-text">{{detailList.fangwuleixing}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">房屋面积：</view>
+<view class="detail-item-text">{{detailList.fangwumianji}}</view>
+</view>
+<view class="detail-item-box" >
+<view class="detail-item-label">房屋地址：</view>
+<view class="detail-item-text">{{detailList.fangwudizhi}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">定金：</view>
+<view class="detail-item-text">{{detailList.dingjin}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">经纪人账号：</view>
+<view class="detail-item-text">{{detailList.jingjirenzhanghao}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">经纪人姓名：</view>
+<view class="detail-item-text">{{detailList.jingjirenxingming}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">用户名：</view>
+<view class="detail-item-text">{{detailList.yonghuming}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">用户姓名：</view>
+<view class="detail-item-text">{{detailList.yonghuxingming}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">预定时间：</view>
+<view class="detail-item-text">{{detailList.addtime}}</view>
+</view>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</view>
+
+
+
+
+
+
+
+
+<view class="operate-box">
+<button class="pay" bind:tap="onPayTap" wx:if="{{detailList.ispay=='支付'}}">支付</button>
+<button class="pay" bind:tap="onPayTap" wx:if="{{detailList.ispay=='未支付'}}">未支付</button>
+<button class="pay" bind:tap="onPayTap"    wx:if="{{detailList.ispay=='已支付'}}">已支付</button>
+
+
+
+
+
+
+
+</view>
+
+</view>
+</view>

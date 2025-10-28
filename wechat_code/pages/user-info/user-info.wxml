@@ -1,0 +1,70 @@
+<view class="register-container">
+<view class="content">
+<view class="userInfo-from">
+    <view class="item-box" wx:if="{{tableName=='yonghu'}}"  >
+        <view class="item-label">用户名</view>
+        <input  class="item-input" type="text" placeholder="用户名" model:value="{{yonghuming}}" />
+    </view>
+    <view class="item-box" wx:if="{{tableName=='yonghu'}}"  >
+        <view class="item-label">用户密码</view>
+        <input  class="item-input" type="text" placeholder="用户密码" model:value="{{yonghumima}}" />
+    </view>
+    <view class="item-box" wx:if="{{tableName=='yonghu'}}"  >
+        <view class="item-label">用户姓名</view>
+        <input  class="item-input" type="text" placeholder="用户姓名" model:value="{{yonghuxingming}}" />
+    </view>
+    <view class="item-box" wx:if="{{tableName=='yonghu'}}" >
+        <view  class="item-label"   bindtap="touxiangTap"  >头像</view>
+        <image class="item-img"   bindtap="touxiangTap"   src="{{tempPathtouxiang}}" mode="aspectFill"></image>
+    </view>
+    <view class="item-box" wx:if="{{tableName=='yonghu'}}">
+        <text   class="item-label"  >性别</text>
+        <picker   class="down-item-picker" mode="selector" range="{{xingbieList}}" value="{{xingbieIndex}}" bindchange="xingbieChange">
+            <view class="down-item-picker-text">{{xingbieList[xingbieIndex]}}</view>
+        </picker>
+    </view>
+    <view class="item-box" wx:if="{{tableName=='yonghu'}}"  >
+        <view class="item-label">手机号码</view>
+        <input  class="item-input" type="text" placeholder="手机号码" model:value="{{shoujihaoma}}" />
+    </view>
+    <view class="item-box" wx:if="{{tableName=='jingjiren'}}"  >
+        <view class="item-label">经纪人账号</view>
+        <input  class="item-input" type="text" placeholder="经纪人账号" model:value="{{jingjirenzhanghao}}" />
+    </view>
+    <view class="item-box" wx:if="{{tableName=='jingjiren'}}"  >
+        <view class="item-label">密码</view>
+        <input  class="item-input" type="text" placeholder="密码" model:value="{{mima}}" />
+    </view>
+    <view class="item-box" wx:if="{{tableName=='jingjiren'}}"  >
+        <view class="item-label">经纪人姓名</view>
+        <input  class="item-input" type="text" placeholder="经纪人姓名" model:value="{{jingjirenxingming}}" />
+    </view>
+    <view class="item-box" wx:if="{{tableName=='jingjiren'}}" >
+        <view  class="item-label"   bindtap="touxiangTap"  >头像</view>
+        <image class="item-img"   bindtap="touxiangTap"   src="{{tempPathtouxiang}}" mode="aspectFill"></image>
+    </view>
+    <view class="item-box" wx:if="{{tableName=='jingjiren'}}">
+        <text   class="item-label"  >性别</text>
+        <picker   class="down-item-picker" mode="selector" range="{{xingbieList}}" value="{{xingbieIndex}}" bindchange="xingbieChange">
+            <view class="down-item-picker-text">{{xingbieList[xingbieIndex]}}</view>
+        </picker>
+    </view>
+    <view class="item-box" wx:if="{{tableName=='jingjiren'}}"  >
+        <view class="item-label">手机</view>
+        <input  class="item-input" type="text" placeholder="手机" model:value="{{shouji}}" />
+    </view>
+    <view class="item-box" wx:if="{{tableName=='jingjiren'}}">
+        <text   class="item-label"  >门店</text>
+        <picker   class="down-item-picker" mode="selector" range="{{mendianList}}" value="{{mendianIndex}}" bindchange="mendianChange">
+            <view class="down-item-picker-text">{{mendianList[mendianIndex]}}</view>
+        </picker>
+    </view>
+<view class="btn-box">
+    <button class="save-btn" bindtap="saveTap">保存</button>
+    <button class="quite-btn" bindtap="quitTap">退出登录</button>
+</view>
+
+</view>
+
+</view>
+</view>

@@ -1,0 +1,169 @@
+<view class="goodsClassify-container ">
+
+    <view class="content">
+        <view class="list-box">
+
+<view class="search">
+
+<view class="search-inp-box">
+<text class="iconfont icon-sousuo1"></text>
+<input class="search-input" model:value="{{name}}" type="text" id=""   placeholder="房屋名称" />
+</view>
+<view class="searchBtn"  bind:tap="searhandler"  >搜索</view>
+
+</view>
+<button class="category-screen" bind:tap="screenBoxShow">筛选</button>
+
+<!-- 筛选盒子 -->
+<view class="info-right" wx:if="{{popopShow}}">
+
+<view class="screen-intervalInput-box">
+<view class="screen-intervalInput-label">出租价格区间</view>
+<view class="screen-intervalInput-itemBox">
+<input class="screen-intervalInput-item" model:value="{{chuzujiagestart}}" placeholder="请输入开始出租价格" />
+<view class="screen-intervalInput-line"></view>
+<input class="screen-intervalInput-item" model:value="{{chuzujiageend}}" placeholder="请输入结束出租价格" />
+</view>
+</view>
+
+
+<view class="screen-btn-box">
+<button class="screen-btn-reset" bindtap="screenReset">重置</button>
+<button class="screen-btn-confirm" bindtap="search">确定</button>
+</view>
+</view>
+
+
+            <!-- 列表ok -->
+<view class="categoryFlag-box">
+<view class="goodsList-box">
+    <!-- 样式1,2ok -->
+    <!-- 样式3ok -->
+    <view class="goodsList-box">
+        <view  wx:for="{{goodsListData}}" wx:key="index">
+           <view class="goods-item-box1" bind:tap="detailBtn" data-item="{{item}}"  >
+        <view class="goods-title" bind:tap="detailBtn"  data-tableName="zufangxinxi"  data-item="{{item}}" >
+{{item.fangwumingcheng}}
+        </view>
+        <view class="goods-title" bind:tap="detailBtn"  data-tableName="zufangxinxi"  data-item="{{item}}" >
+{{item.fangwumianji}}
+        </view>
+<view class="operate-box">
+      <view class="edit-box" wx:if="{{editAuth}}">
+              <text   class="iconfont icon-xiugai1 edit-icons"></text>
+       <text bind:tap="editBtn" data-id="{{item.id}}" class="edit-text">修改</text>
+   </view>
+   <view wx:if="{{delAuth}}" class="delete-box" catchtap="deletetap">
+       <text   class="iconfont icon-shanchu1 del-icons"></text>
+       <text data-id="{{item.id}}" bind:tap="deleteBtn" class="del-text">删除</text>
+   </view>
+   </view>
+
+           </view>
+            <view class="goods-item-box2"  wx:if="{{index==1}}" >
+                <view class="goods-item-box2-left"   bind:tap="detailBtn"   data-item="{{goodsListData[1]}}"  >
+    <view class="goods-title" bind:tap="detailBtn"  data-tableName="zufangxinxi"  data-item="{{goodsListData[1]}}">
+         {{goodsListData[1].fangwumingcheng}}
+    </view>
+    <view class="goods-title" bind:tap="detailBtn"  data-tableName="zufangxinxi"  data-item="{{goodsListData[1]}}">
+         {{goodsListData[1].fangwumianji}}
+    </view>
+<view class="operate-box">
+<view class="edit-box" wx:if="{{editAuth}}">
+        <text   class="iconfont icon-xiugai1 edit-icons"></text>
+    <text bind:tap="editBtn" data-id="{{goodsListData[1].id}}" class="edit-text">修改</text>
+</view>
+<view wx:if="{{delAuth}}" class="delete-box" catchtap="deletetap">
+    <text   class="iconfont icon-shanchu1 del-icons"></text>
+    <text data-id="{{goodsListData[1].id}}" bind:tap="deleteBtn" class="del-text">删除</text>
+</view>
+</view>
+
+                </view>
+                <view class="goods-item-box2-right"   bind:tap="detailBtn" data-item="{{goodsListData[2]}}" >
+    <view class="goods-title" bind:tap="detailBtn"  data-tableName="zufangxinxi"  data-item="{{goodsListData[2]}}">
+        {{goodsListData[2].fangwumingcheng}}
+    </view>
+    <view class="goods-title" bind:tap="detailBtn"  data-tableName="zufangxinxi"  data-item="{{goodsListData[2]}}">
+        {{goodsListData[2].fangwumianji}}
+    </view>
+                    <view class="operate-box">
+                                                <view class="edit-box" wx:if="{{editAuth}}">
+                                                        <text   class="iconfont icon-xiugai1 edit-icons"></text>
+                            <text bind:tap="editBtn" data-id="{{goodsListData[2].id}}" class="edit-text">修改</text>
+                        </view>
+                        <view wx:if="{{delAuth}}" class="delete-box" catchtap="deletetap">
+                            <text   class="iconfont icon-shanchu1 del-icons"></text>
+                            <text data-id="{{goodsListData[2].id}}" bind:tap="deleteBtn" class="del-text">删除</text>
+                        </view>
+                                            </view>
+
+                </view>
+            </view>
+            <view class="goods-item-box3" wx:if="{{index==3}}"  bind:tap="detailBtn" data-item="{{item}}"  >
+<view class="goods-title" bind:tap="detailBtn"  data-tableName="zufangxinxi"  data-item="{{item}}" >
+     {{item.fangwumingcheng}}
+</view>
+<view class="goods-title" bind:tap="detailBtn"  data-tableName="zufangxinxi"  data-item="{{item}}" >
+     {{item.fangwumianji}}
+</view>
+                <view class="operate-box">
+                                        <view class="edit-box" wx:if="{{editAuth}}">
+                                                <text   class="iconfont icon-xiugai1 edit-icons"></text>
+                        <text bind:tap="editBtn" data-id="{{item.id}}" class="edit-text">修改</text>
+                    </view>
+                    <view wx:if="{{delAuth}}" class="delete-box" catchtap="deletetap">
+                        <text   class="iconfont icon-shanchu1 del-icons"></text>
+                        <text data-id="{{item.id}}" bind:tap="deleteBtn" class="del-text">删除</text>
+                    </view>
+                                    </view>
+
+            </view>
+            <view class="goods-item-box4" wx:if="{{index==4}}"  bind:tap="detailBtn" data-item="{{item}}" >
+<view class="goods-title" bind:tap="detailBtn"  data-tableName="zufangxinxi"  data-item="{{item}}" >
+     {{item.fangwumingcheng}}
+</view>
+<view class="goods-title" bind:tap="detailBtn"  data-tableName="zufangxinxi"  data-item="{{item}}" >
+     {{item.fangwumianji}}
+</view>
+                <view class="operate-box">
+                                        <view class="edit-box" wx:if="{{editAuth}}">
+                                                <text   class="iconfont icon-xiugai1 edit-icons"></text>
+                        <text bind:tap="editBtn" data-id="{{item.id}}" class="edit-text">修改</text>
+                    </view>
+                    <view wx:if="{{delAuth}}" class="delete-box" catchtap="deletetap">
+                        <text   class="iconfont icon-shanchu1 del-icons"></text>
+                        <text data-id="{{item.id}}" bind:tap="deleteBtn" class="del-text">删除</text>
+                    </view>
+                                    </view>
+
+            </view>
+        </view>
+    </view>
+
+
+    <!-- 样式5ok -->
+
+    </view>
+
+
+
+
+    <button  class="add-btn" wx:if="{{addAuth}}" bind:tap="addTap">新增</button>
+
+
+
+
+
+
+
+        </view>
+
+
+            <!-- 新闻 -->
+
+
+
+    </view>
+</view>
+</view>

@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "tree-menu": "/component/tree-menu/tree-menu"
+  },
+  "navigationBarTitleText": "我的",
+  "navigationBarBackgroundColor":"#C6EBF1",
+  "navigationBarTextStyle": "black"
+}

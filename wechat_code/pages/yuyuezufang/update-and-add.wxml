@@ -1,0 +1,61 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+    <view class="item-box">
+        <view class="item-label">房屋名称</view>
+        <input  class="item-input" type="text"  disabled="{{ro.fangwumingcheng==true}}"  placeholder="房屋名称" model:value="{{fangwumingcheng}}" />
+    </view>
+    <view class="item-box">
+        <view class="item-label">房屋类型</view>
+        <input  class="item-input" type="text"  disabled="{{ro.fangwuleixing==true}}"  placeholder="房屋类型" model:value="{{fangwuleixing}}" />
+    </view>
+    <view class="item-box">
+        <view class="item-label">房屋面积</view>
+        <input  class="item-input" type="text"  disabled="{{ro.fangwumianji==true}}"  placeholder="房屋面积" model:value="{{fangwumianji}}" />
+    </view>
+    <view class="item-box">
+        <view class="item-label">房屋地址</view>
+        <input  class="item-input" type="text"  disabled="{{ro.fangwudizhi==true}}"  placeholder="房屋地址" model:value="{{fangwudizhi}}" />
+    </view>
+    <view class="item-box">
+        <view class="item-label">出租价格</view>
+        <input  class="item-input" type="text"  disabled="{{ro.chuzujiage==true}}"  placeholder="出租价格" model:value="{{chuzujiage}}" />
+    </view>
+    <view class="item-box">
+        <view class="item-label">经纪人账号</view>
+        <input  class="item-input" type="text"  disabled="{{ro.jingjirenzhanghao==true}}"  placeholder="经纪人账号" model:value="{{jingjirenzhanghao}}" />
+    </view>
+    <view class="item-box">
+        <view class="item-label">经纪人姓名</view>
+        <input  class="item-input" type="text"  disabled="{{ro.jingjirenxingming==true}}"  placeholder="经纪人姓名" model:value="{{jingjirenxingming}}" />
+    </view>
+    <view class="item-box">
+        <view class="item-label">用户名</view>
+        <input  class="item-input" type="text"  disabled="{{ro.yonghuming==true}}"  placeholder="用户名" model:value="{{yonghuming}}" />
+    </view>
+    <view class="item-box">
+        <view class="item-label">用户姓名</view>
+        <input  class="item-input" type="text"  disabled="{{ro.yonghuxingming==true}}"  placeholder="用户姓名" model:value="{{yonghuxingming}}" />
+    </view>
+    <view class="item-box"  >
+        <view class="item-label">预约时间</view>
+        <view class="down-item-picker"  bindtap="onyuyueshijianTap">
+            <view class="down-item-picker-text">         {{yuyueshijian}}</view>
+        </view>
+    </view>
+    <com-date isShowPicker="{{showyuyueshijian}}" bind:dateHandler="yuyueshijianTap"></com-date>
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>

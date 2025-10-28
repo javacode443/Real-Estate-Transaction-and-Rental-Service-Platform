@@ -1,0 +1,103 @@
+#set($conf = $template2.front.login)
+<view class="login-container">
+    <view wx:if="{{!faceShow}}" class="content">
+        <view class="avatar-box">
+            <image class='avatar' src="$template2.front.login.img.url" mode="aspectFill"  />
+        </view>
+        <view class="box">
+            <input type="text" placeholder="请输入账号" model:value="{{username}}" />
+        </view>
+        <view class="box">
+            <input type="password" placeholder="请输入密码" model:value="{{password}}" />
+        </view>
+#if($frontVerificationCode=='是')
+    <view class="code-box" v-if="$conf.code.flag && loginType==1">
+        <input type="text" class="code-input" placeholder="请输入验证码" model:value="{{userCaptchaInput}}" />
+        <view class="img-code">
+            <canvas id="captchaCanvas" canvas-id="captcha"></canvas>
+        </view>
+    </view>
+#end
+
+
+#if(!$template2.front.login.userType||$template2.front.login.userType.type==1)
+    <view class="section">
+        <picker bindchange="bindPickerChange" value="{{loginType}}" range="{{selectType}}">
+            <view class="picker-text">
+                {{selectType[loginType]}}
+            </view>
+        </picker>
+
+    </view>
+#end
+#if($template2.front.login.userType.type==2)
+<view class="xuanze" wx:if="{{selectType.length>1}}">
+<view wx:for="{{selectType}}" wx:key="index"
+      wx:if="{{index!=0}}" class="sel1" bind:tap="userTap" data-index="{{index}}"
+      style="{{loginType==index?'background-color: $template.front.login.default.backgroundColor;':''}}">{{item}}</view>
+</view>
+#end
+    <button bindtap="login"      data-tablename="${table.tableName}"    class="login-btn">登陆</button>
+        <view class="box2">
+#foreach($table in $tables)
+#if($table.authPeople == '是' && $table.frontRegister == '是' )
+    <view bindtap="registerUser"       data-tablename="${table.tableName}" class="register-btn" >注册${table.comments}</view>
+#end
+#end
+
+#if($pp!=0)
+    <view class="forgot-password" >
+        <text bindtap="forgotPassword" >     忘记密码？</text>
+    </view>
+#end
+#if($baiduFaceMatch=='是')
+<view class="face-recognition">
+
+    <text bind:tap="tofaceTap"> 人脸识别登录</text>
+    </view>
+ </view>
+#end
+
+
+    </view>
+#if($baiduFaceMatch=='是')
+    <view wx:if="{{faceShow}}" class="content">
+        <view class="avatar-box">
+            <image class='avatar' src="$template2.front.login.img.url" mode="aspectFill"  />
+        </view>
+
+#if(!$template2.front.login.userType||$template2.front.login.userType.type==1)
+<view class="section">
+    <picker bindchange="bindPickerChange" value="{{loginType}}" range="{{selectType}}">
+        <view class="picker-text">
+            {{selectType[loginType]}}
+        </view>
+    </picker>
+
+</view>
+#end
+#if($template2.front.login.userType.type==2)
+<view class="xuanze" wx:if="{{selectType.length>1}}">
+    <view wx:for="{{selectType}}" wx:key="index"
+          wx:if="{{index!=0}}" class="sel1" bind:tap="userTap" data-index="{{index}}"
+          style="{{loginType==index?'background-color: $template.front.login.navigation.backgroundColor;':''}}">{{item}}</view>
+</view>
+#end
+        <form bindsubmit="facialRecognitionVerify">
+            <button formType="formType" class="face-btn">人脸识别登录</button>
+        </form>
+        <view class="box2">
+#foreach($table in $tables)
+#if($table.authPeople == '是' && $table.frontRegister == '是' )
+<view bindtap="registerUser"       data-tablename="${table.tableName}" class="register-btn" >注册${table.comments}</view>
+#end
+#end
+#if($pp!=0)
+<view class="forgot-password" >
+<text bindtap="forgotPassword" >     忘记密码？</text>
+</view>
+#end
+        </view>
+    </view>
+#end
+</view>

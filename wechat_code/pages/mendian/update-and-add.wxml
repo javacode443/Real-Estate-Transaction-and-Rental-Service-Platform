@@ -1,0 +1,22 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+    <view class="item-box">
+        <view class="item-label">门店</view>
+        <input  class="item-input" type="text"  disabled="{{ro.mendian==true}}"  placeholder="门店" model:value="{{mendian}}" />
+    </view>
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>
